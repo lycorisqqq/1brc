@@ -50,12 +50,14 @@ jobs:
           chmod +x calculate_average_lycorisqqq.sh
           source "$HOME/.sdkman/bin/sdkman-init.sh"
           sdk install java 21.0.1-open < /dev/null
+          sdk use java 21.0.1-open
           ./mvnw --quiet clean verify
 
       - name: Create 1B measurements and the expected result
         shell: bash
         run: |
           source "$HOME/.sdkman/bin/sdkman-init.sh"
+          sdk use java 21.0.1-open
           ./create_measurements.sh 1000000000 | tail -1
           mv measurements.txt measurements_1B.txt
           ln -s measurements_1B.txt measurements.txt
